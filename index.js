@@ -34,14 +34,18 @@ async function run() {
       const result = await tasksDataCollection.insertOne(addtaskData);
       res.send(result);
      })
-
-     app.get('/tasks',async(req,res)=>{
-      const cusor = tasksDataCollection.find();
+    //  all data get
+     app.get('/tasks/all',async(req,res)=>{
+      const cusor = tasksDataCollection.find().sort({ date: 1 });
       const result = await cusor.toArray();
       res.send(result);
      })
-
-
+    //  first six data get
+       app.get('/tasks',async(req,res)=>{
+      const cusor = tasksDataCollection.find().sort({ date: 1 }).limit(6);
+      const result = await cusor.toArray();
+      res.send(result);
+     })
 
 
     // Send a ping to confirm a successful connection
