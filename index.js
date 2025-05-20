@@ -37,7 +37,7 @@ async function run() {
 
      app.get('/tasks',async(req,res)=>{
       const cusor = tasksDataCollection.find();
-      const result = await tasksDataCollection.find().toArray();
+      const result = await cusor.toArray();
       res.send(result);
      })
 
