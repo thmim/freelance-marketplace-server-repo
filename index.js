@@ -53,6 +53,14 @@ async function run() {
       const result = await tasksDataCollection.findOne(query);
       res.send(result);
     })
+    
+    // get data using email
+    app.get('/mytasks/:email',async(req,res)=>{
+      const {email} = req.params;
+      const query = { email: email };
+      const result = await tasksDataCollection.find(query).toArray(); 
+      res.send(result);
+      })
 
     // Send a ping to confirm a successful connection
     await client.db("admin").command({ ping: 1 });
