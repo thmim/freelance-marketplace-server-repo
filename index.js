@@ -26,6 +26,7 @@ async function run() {
     await client.connect();
 
     const tasksDataCollection = client.db('tasksDB').collection('tasks')
+    const bidsCountData = client.db('tasksDB').collection('bids')
 
 
      app.post('/tasks',async(req,res)=>{
@@ -34,6 +35,27 @@ async function run() {
       const result = await tasksDataCollection.insertOne(addtaskData);
       res.send(result);
      })
+
+    //  post bids count data
+    app.post('/bids:id',async(req,res)=>{
+     const taskId = req.params.id;
+     const result = await bidsCountData.insertOne(
+        { _id: new ObjectId(taskId) },
+        { $inc: { bidsCount: bidIncrement } })
+        res.send(result);
+    })
+    // app.post('/api/bids', (req, res) => {
+    // const { taskId, bidIncrement } = req.body;
+    
+    // Update in DB
+    // db.collection('tasks').updateOne(
+    //     { _id: taskId },
+    //     { $inc: { bidsCount: bidIncrement } }
+    // );
+
+//     res.status(200).json({ message: 'Bid count updated' });
+// });
+
     //  all data get
      app.get('/tasks/all',async(req,res)=>{
       const cusor = tasksDataCollection.find().sort({ date: 1 });
